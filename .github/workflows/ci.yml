@@ -63,3 +63,19 @@ jobs:
         env:
           RUSTFLAGS: "-C target-feature=+sse2,+avx2"
         run: cargo test --all-features
+
+  addr_san:
+    name: Address sanitizer
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with: {submodules: true}
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@master
+        with: {toolchain: nightly, profile: minimal, override: true}
+      - name: Run test with sanitizer
+        env:
+          RUSTFLAGS: "-Z sanitizer=address -C target-feature=+sse2,+avx2"
+        run: cargo test --all-features
+

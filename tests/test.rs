@@ -3,6 +3,7 @@ use blosc_src::*;
 fn compressors_available() -> Vec<&'static [u8]> {
     let mut compressors: Vec<&[u8]> = vec![];
 
+    #[cfg(feature = "lz4")]
     compressors.push(BLOSC_BLOSCLZ_COMPNAME);
     #[cfg(feature = "zstd")]
     compressors.push(BLOSC_ZSTD_COMPNAME);
