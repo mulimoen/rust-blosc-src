@@ -4,7 +4,7 @@ name: Publish
 on:
   push:
     tags:
-      - "blosc-src-v*"
+      - "v*"
 
 env:
   CARGO_TERM_COLOR: always
